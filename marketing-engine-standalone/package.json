@@ -1,0 +1,77 @@
+{
+  "name": "dryjets-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DryJets - Comprehensive Dry Cleaning & Laundry Marketplace Platform",
+  "workspaces": {
+    "packages": [
+      "apps/*",
+      "packages/*",
+      "services/*"
+    ],
+    "nohoist": [
+      "**/react-native",
+      "**/react-native/**",
+      "**/react-native-*",
+      "**/react-native-*/**",
+      "**/expo",
+      "**/expo/**",
+      "**/expo-*",
+      "**/expo-*/**",
+      "**/@react-native/**",
+      "**/@expo/**",
+      "**/react-native-maps",
+      "**/react-native-maps/**",
+      "**/@stripe/stripe-react-native",
+      "**/@stripe/stripe-react-native/**",
+      "**/react-native-reanimated",
+      "**/react-native-reanimated/**",
+      "**/react-native-gesture-handler",
+      "**/react-native-gesture-handler/**",
+      "**/react-native-worklets",
+      "**/react-native-worklets/**"
+    ]
+  },
+  "scripts": {
+    "prebuild": "npm install --workspaces",
+    "build": "cd apps/api && npm run build",
+    "start": "cd apps/api && npm run start:prod",
+    "dev": "cd apps/api && npm run dev",
+    "build:all": "turbo run build",
+    "dev:all": "turbo run dev",
+    "test": "turbo run test",
+    "test:api": "cd apps/api && npm run test",
+    "lint": "turbo run lint",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json}\"",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "type-check": "turbo run type-check",
+    "validate:architecture": "tsx scripts/validate-architecture.ts",
+    "validate:truth-map": "tsx scripts/validate-truth-map.ts",
+    "test:ai-validation": "jest tests/ai-validation",
+    "install:workspaces": "npm install --workspaces"
+  },
+  "engines": {
+    "node": ">=20.x",
+    "npm": ">=10.x"
+  },
+  "packageManager": "npm@10.8.1",
+  "devDependencies": {
+    "@turbo/gen": "^2.0.0",
+    "eslint": "^8.57.0",
+    "glob": "^10.3.0",
+    "prettier": "^3.3.0",
+    "tsx": "^4.7.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.5.0",
+    "yaml": "^2.3.4"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0"
+  },
+  "overrides": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@types/react": "18.2.55",
+    "@types/react-dom": "18.2.19"
+  }
+}
