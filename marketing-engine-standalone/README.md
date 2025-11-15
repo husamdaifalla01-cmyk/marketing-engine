@@ -25,6 +25,36 @@ Marketing Engine is a comprehensive AI-powered marketing automation platform tha
 
 ---
 
+## 🤖 Claude Code Infrastructure
+
+This project includes a complete **Claude Code agentic system** for AI-assisted development:
+
+### Governance Framework
+- **[CLAUDE.md](CLAUDE.md)** - 14 KB system knowledge base with architecture map
+- **[.claude-prompt](.claude-prompt)** - 9 KB agent initialization & operating instructions
+- **[turbo.json](turbo.json)** - Monorepo build optimization
+
+### Skill Modules (7 files, 32 KB)
+- **marketing-engine.skills.md** - 73+ services documentation
+- **nestjs-architecture.skills.md** - Controller/Service/Repository patterns
+- **prisma-patterns.skills.md** - Database query optimization
+- **frontend-patterns.skills.md** - Next.js 14 App Router patterns
+- **testing-standards.skills.md** - Jest/Vitest/Playwright standards
+- **ai-integration.skills.md** - Claude/OpenAI integration patterns
+- **deployment.skills.md** - Railway/Vercel deployment guides
+
+### Automated Workflows (5 files)
+- **feature-dev.md** - 7-step feature development workflow
+- **bug-fix.md** - 8-step bug fixing with severity classification
+- **release.md** - 10-step release with semantic versioning
+- **refactor.md** - 8-step safe refactoring process
+- **code-review.md** - 7-step PR review with automated checks
+
+### Context Templates (7 files)
+Fast-loading context summaries optimized for Claude Code sessions
+
+---
+
 ## ✨ Key Features
 
 ### AI-Powered Content Generation
@@ -99,24 +129,43 @@ Marketing Engine is a comprehensive AI-powered marketing automation platform tha
 ### System Components
 
 ```
-marketing-engine/
-├── backend/               # NestJS API server
-│   ├── src/
-│   │   ├── marketing/     # Marketing module (330 files)
-│   │   └── common/        # Shared infrastructure
-│   └── package.json
-│
-├── frontend/              # Next.js dashboard
-│   └── marketing-admin/   # Admin UI (6,700+ files)
+marketing-engine-standalone/
+├── apps/
+│   ├── api/               # NestJS API server
+│   │   ├── src/
+│   │   │   ├── marketing/     # Marketing module (330 files)
+│   │   │   ├── modules/       # Core modules (auth, users, etc.)
+│   │   │   └── common/        # Shared infrastructure
+│   │   └── package.json
+│   │
+│   └── marketing-admin/   # Next.js dashboard
+│       ├── src/
+│       │   ├── app/           # Next.js 14 App Router
+│       │   └── components/    # React components
+│       └── package.json
 │
 ├── packages/              # Shared packages
 │   ├── database/          # Prisma schema & client
-│   └── types/             # TypeScript types
+│   ├── types/             # Shared TypeScript types
+│   └── config/            # ESLint, Prettier, TS configs
 │
-├── docs/                  # Documentation (22 files)
+├── docs/                  # Documentation
+│   ├── skills/            # Claude Code skill modules (7 files)
 │   └── marketing-engine-complete/
 │
-└── infrastructure/        # Docker & deployment configs
+├── claude/                # Claude Code infrastructure
+│   ├── workflows/         # Automated workflows (5 files)
+│   └── context/           # Context templates (7 files)
+│
+├── scripts/               # Development scripts
+│   ├── validate-env.js
+│   ├── setup-local.sh
+│   └── check-health.js
+│
+├── .claude-prompt         # Claude Code agent instructions
+├── CLAUDE.md              # System knowledge base
+├── turbo.json             # Monorepo build config
+└── docker-compose.yml     # Local development stack
 ```
 
 ---
@@ -186,7 +235,7 @@ cd ../..
 ### 5. Start Backend
 
 ```bash
-cd backend
+cd apps/api
 npm run build
 npm run start:dev
 # Backend running at http://localhost:3000
@@ -196,7 +245,7 @@ npm run start:dev
 
 ```bash
 # In new terminal
-cd frontend/marketing-admin
+cd apps/marketing-admin
 
 # Configure frontend
 cp .env.production.example .env.local
@@ -227,15 +276,25 @@ Default credentials (if seeded):
 ### Documentation Structure
 
 ```
-docs/marketing-engine-complete/
-├── 00-overview/              # Strategy & planning
-├── 01-architecture/          # System design & UML
-├── 02-api-documentation/     # API reference
-├── 03-frontend-analysis/     # Dashboard guide
-├── 04-blog-features/         # Blog generation system
-├── 05-offer-lab/             # A/B testing & funnels
-├── 06-validation-audits/     # Quality assurance
-└── 07-implementation-phases/ # Development roadmap
+docs/
+├── skills/                       # Claude Code skill modules
+│   ├── marketing-engine.skills.md     # 73+ services overview
+│   ├── nestjs-architecture.skills.md  # Backend patterns
+│   ├── prisma-patterns.skills.md      # Database patterns
+│   ├── frontend-patterns.skills.md    # React/Next.js patterns
+│   ├── testing-standards.skills.md    # Testing best practices
+│   ├── ai-integration.skills.md       # AI orchestration
+│   └── deployment.skills.md           # Deployment guides
+│
+└── marketing-engine-complete/
+    ├── 00-overview/              # Strategy & planning
+    ├── 01-architecture/          # System design & UML
+    ├── 02-api-documentation/     # API reference
+    ├── 03-frontend-analysis/     # Dashboard guide
+    ├── 04-blog-features/         # Blog generation system
+    ├── 05-offer-lab/             # A/B testing & funnels
+    ├── 06-validation-audits/     # Quality assurance
+    └── 07-implementation-phases/ # Development roadmap
 ```
 
 ### Quick Links
@@ -289,14 +348,20 @@ docs/marketing-engine-complete/
 ### Project Structure
 
 ```typescript
-backend/src/
+apps/api/src/
 ├── marketing/
-│   ├── controllers/          # API endpoints
-│   ├── services/             # Business logic
+│   ├── controllers/          # API endpoints (26 controllers)
+│   ├── services/             # Business logic (70+ services)
 │   ├── ai/                   # AI agents (Mira, Leo, Rin)
-│   ├── processors/           # Background jobs
+│   ├── jobs/                 # Background processors (7 jobs)
 │   ├── dto/                  # Data transfer objects
 │   └── gateways/            # WebSocket handlers
+│
+├── modules/                 # Core modules
+│   ├── auth/                # Authentication
+│   ├── users/               # User management
+│   ├── orders/              # Order management
+│   └── marketing/           # Marketing module wrapper
 │
 └── common/
     ├── prisma/              # Database service
@@ -304,9 +369,18 @@ backend/src/
     ├── decorators/          # Custom decorators
     └── queues/              # Job queue config
 
-frontend/marketing-admin/src/
-├── app/                     # Next.js App Router pages
+apps/marketing-admin/src/
+├── app/                     # Next.js App Router pages (26 pages)
+│   ├── campaigns/           # Campaign management
+│   ├── blogs/               # Blog generation
+│   ├── offer-lab/           # A/B testing & funnels
+│   └── profiles/            # Marketing profiles
+│
 ├── components/              # React components
+│   ├── ui/                  # Radix UI components
+│   ├── campaigns/           # Campaign components
+│   └── blogs/               # Blog components
+│
 ├── lib/                     # Utilities & API clients
 └── hooks/                   # Custom hooks
 ```
@@ -376,7 +450,7 @@ See [API-KEYS-REQUIRED.md](API-KEYS-REQUIRED.md) for detailed pricing.
 ### Run Backend Tests
 
 ```bash
-cd backend
+cd apps/api
 npm run test              # Unit tests
 npm run test:e2e         # Integration tests
 npm run test:cov         # Coverage report
@@ -385,7 +459,7 @@ npm run test:cov         # Coverage report
 ### Run Frontend Tests
 
 ```bash
-cd frontend/marketing-admin
+cd apps/marketing-admin
 npm run test             # Vitest
 npm run test:e2e         # Playwright
 npm run storybook        # Component playground
@@ -402,7 +476,7 @@ npm run storybook        # Component playground
 npm install -g @railway/cli
 
 # Deploy
-cd backend
+cd apps/api
 railway init
 railway up
 ```
@@ -414,7 +488,7 @@ railway up
 npm install -g vercel
 
 # Deploy
-cd frontend/marketing-admin
+cd apps/marketing-admin
 vercel
 ```
 
